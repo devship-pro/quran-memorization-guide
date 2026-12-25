@@ -43,7 +43,7 @@ const sections=[
 ['week','calendar-days','مثال أسبوعي','أسبوع مع سورة عبس','٧ أيام',()=>'<p class="intro">ابدأ كل سورة من أولها، ثم تابع في اليوم التالي من حيث توقّفت. الكلمات بين علامتي التنصيص هي نهاية المقطع، وتشملها التلاوة. بعد العشاء سمّع أيضًا جديد الفجر، ويوم الجمعة للمراجعة فقط.</p>'+table+note('عند الانتقال إلى التكوير','احفظ التكوير بعد الفجر، وراجع عبس بعد العصر. تناوب بين النبأ والنازعات بعد العشاء، ثم سمّع جديد التكوير.')+note('عندما يزداد المحفوظ','قسّم القديم إلى حصص تناسب عشر دقائق، وواصل من حيث توقفت حتى تختم الدورة. أعطِ الأولوية للمقاطع المستحقة والضعيفة، وقلّل الجديد عند ازدحام المراجعات.')],
 ['review','repeat-2','التكرار المتباعد','مواعيد المراجعة','٨ مراحل',()=>'<p class="intro">احسب المواعيد من يوم الحفظ الأول. هذه فواصل مقترحة، قرّب الموعد إذا تعثّرت.</p>'+cards(intervals.map(([t,p])=>['clock-3',t,p]))],
 ['ready','badge-check','شروط الانتقال','متى أنتقل للصفحة التالية؟','٥ معايير',()=>cards(criteria.map(([t,p])=>['circle-check',t,p]))+note('قرار الانتقال','انتقل إذا تحقّقت المعايير الخمسة. إن تعثّرت، أصلح موضع الضعف واختبره بعد فاصل ثم في صباح الغد قبل إضافة جديد.')]]
-$('nav').innerHTML=sections.map(([id,i,t])=>`<a href="#${id}">${icon(i)}<span>${t.replace(' ','<br>')}</span></a>`).join('')
+$('nav').innerHTML=sections.map(([id,i,t])=>`<a href="#${id}">${icon(i)}<span>${t.replace(' ',' <br>')}</span></a>`).join('')
 function render(){
 const [id,i,t,title,count,body]=sections.find(s=>'#'+s[0]===location.hash)||sections[0]
 document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+id?'page':'false'))
@@ -59,3 +59,4 @@ $('#mode').setAttribute('aria-label',dark?'الوضع النهاري':'الوض�
 theme(matchMedia('(prefers-color-scheme: dark)').matches)
 $('#mode').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+
